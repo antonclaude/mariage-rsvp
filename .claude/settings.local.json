@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(identify /home/anton/mariage-rsvp/public/dresscode.jpeg)",
+      "Bash(identify /home/anton/mariage-rsvp/public/mayapetit.jpeg)"
+    ]
+  }
+}

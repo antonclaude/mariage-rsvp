@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: #c4a097; border-radius: 3px; }
+
+/* ─── Base ───────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #ffffff;
+  color: #2B3A6B;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Polaroid ───────────────────────────────── */
+.polaroid {
+  background: #ffffff;
+  padding: 12px 12px 48px 12px;
+  box-shadow:
+    0 4px 6px -1px rgba(0,0,0,0.10),
+    0 2px 4px -1px rgba(0,0,0,0.06),
+    0 1px 20px 0 rgba(0,0,0,0.04);
+  display: inline-block;
+}
+
+/* ─── Placeholder image ──────────────────────── */
+.photo-placeholder {
+  background: linear-gradient(135deg, #e8e0d8 0%, #d4cbc4 50%, #c8bfb8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Hand-drawn oval (SVG clip path) ────────── */
+.oval-frame {
+  position: relative;
+  display: inline-block;
+}
+
+/* ─── Underline input ────────────────────────── */
+.input-underline {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #2B3A6B;
+  outline: none;
+  width: 100%;
+  padding: 6px 0;
+  font-size: 1rem;
+  color: #2B3A6B;
+}
+
+.input-underline::placeholder {
+  color: #9aa3c4;
+}
+
+.input-underline:focus {
+  border-bottom-color: #8BAFC1;
+}
+
+/* ─── Radio / Checkbox custom ────────────────── */
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #4a5980;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.radio-option input[type="radio"],
+.checkbox-option input[type="checkbox"] {
+  accent-color: #8BAFC1;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #4a5980;
+  font-size: 0.9rem;
+}
+
+/* ─── Section spacing ────────────────────────── */
+.section-wrapper {
+  padding: 56px 20px;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .section-wrapper {
+    padding: 80px 24px;
+  }
+}
+
+/* ─── Gold divider ───────────────────────────── */
+.gold-divider {
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A940 30%, #C9A940 70%, transparent);
+  margin: 0 auto;
+}
+
+/* ─── Fade-in scroll animation ───────────────── */
+.fade-observe {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.fade-observe.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Loading overlay ────────────────────────── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* ─── Textarea ───────────────────────────────── */
+textarea.input-underline {
+  resize: vertical;
+  border: 1.5px solid #d0d8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 90px;
+}
+
+textarea.input-underline:focus {
+  border-color: #8BAFC1;
+}
