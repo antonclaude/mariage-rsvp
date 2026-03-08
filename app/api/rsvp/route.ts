@@ -4,12 +4,12 @@ import { createClient } from '@supabase/supabase-js'
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { full_name, email, attendance, dietary, dietary_other, staying_overnight, message } = body
+    const { full_name, email, attendance_mairie, attendance_domaine, dietary, dietary_other, staying_overnight, message } = body
 
     // Basic server-side validation
-    if (!full_name?.trim() || !attendance) {
+    if (!full_name?.trim() || !attendance_mairie || !attendance_domaine) {
       return NextResponse.json(
-        { error: 'Missing required fields: full_name, attendance' },
+        { error: 'Missing required fields: full_name, attendance_mairie, attendance_domaine' },
         { status: 400 }
       )
     }
@@ -26,7 +26,8 @@ export async function POST(req: NextRequest) {
     const { error } = await supabase.from('rsvp_responses').insert({
       full_name: full_name.trim(),
       email: email?.trim() || '',
-      attendance,
+      attendance_mairie,
+      attendance_domaine,
       dietary: Array.isArray(dietary) ? dietary : [],
       dietary_other: dietary_other?.trim() || '',
       staying_overnight: staying_overnight || '',

@@ -20,7 +20,7 @@ export default function ClosingSection() {
       </FadeIn>
 
       <FadeIn delay={200}>
-        <p className="font-lavonia text-navy text-[52px] sm:text-[64px] leading-none mt-4">
+        <p className="font-lavonia text-navy text-[42px] sm:text-[52px] leading-none mt-4">
           Anton &amp; Maya
         </p>
       </FadeIn>

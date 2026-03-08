@@ -9,7 +9,8 @@ type FormState = {
   full_name: string
   phone: string
   email: string
-  attendance: string
+  attendance_mairie: string
+  attendance_domaine: string
   dietary: string[]
   dietary_other: string
   staying_overnight: string
@@ -20,7 +21,8 @@ const INITIAL_STATE: FormState = {
   full_name: '',
   phone: '',
   email: '',
-  attendance: '',
+  attendance_mairie: '',
+  attendance_domaine: '',
   dietary: [],
   dietary_other: '',
   staying_overnight: '',
@@ -33,7 +35,7 @@ export default function RSVPSection() {
 
   const [form, setForm] = useState<FormState>(INITIAL_STATE)
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
-  const [errors, setErrors] = useState<{ name?: string; attendance?: string }>({})
+  const [errors, setErrors] = useState<{ name?: string; attendanceMairie?: string; attendanceDomain?: string }>({})
 
   const toggleDiet = (option: string) => {
     setForm((prev) => ({
@@ -45,9 +47,10 @@ export default function RSVPSection() {
   }
 
   const validate = () => {
-    const newErrors: { name?: string; attendance?: string } = {}
+    const newErrors: { name?: string; attendanceMairie?: string; attendanceDomain?: string } = {}
     if (!form.full_name.trim()) newErrors.name = r.requiredName
-    if (!form.attendance) newErrors.attendance = r.requiredAttendance
+    if (!form.attendance_mairie) newErrors.attendanceMairie = r.requiredAttendanceMairie
+    if (!form.attendance_domaine) newErrors.attendanceDomain = r.requiredAttendanceDomain
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -152,27 +155,51 @@ export default function RSVPSection() {
             />
           </div>
 
-          {/* Attendance */}
+          {/* Attendance — Mairie */}
           <div>
             <label className="block font-mono text-navy/70 text-sm tracking-wide mb-3">
-              {r.attendanceLabel}
+              {r.attendanceMairieLabel}
             </label>
             <div className="space-y-3">
               {r.attendanceOptions.map((opt, i) => (
                 <label key={i} className="radio-option">
                   <input
                     type="radio"
-                    name="attendance"
+                    name="attendance_mairie"
                     value={opt}
-                    checked={form.attendance === opt}
-                    onChange={(e) => setForm((p) => ({ ...p, attendance: e.target.value }))}
+                    checked={form.attendance_mairie === opt}
+                    onChange={(e) => setForm((p) => ({ ...p, attendance_mairie: e.target.value }))}
                   />
                   <span>{opt}</span>
                 </label>
               ))}
             </div>
-            {errors.attendance && (
-              <p className="text-rose-500 text-xs mt-1 font-mono">{errors.attendance}</p>
+            {errors.attendanceMairie && (
+              <p className="text-rose-500 text-xs mt-1 font-mono">{errors.attendanceMairie}</p>
+            )}
+          </div>
+
+          {/* Attendance — Domaine */}
+          <div>
+            <label className="block font-mono text-navy/70 text-sm tracking-wide mb-3">
+              {r.attendanceDomainLabel}
+            </label>
+            <div className="space-y-3">
+              {r.attendanceOptions.map((opt, i) => (
+                <label key={i} className="radio-option">
+                  <input
+                    type="radio"
+                    name="attendance_domaine"
+                    value={opt}
+                    checked={form.attendance_domaine === opt}
+                    onChange={(e) => setForm((p) => ({ ...p, attendance_domaine: e.target.value }))}
+                  />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+            {errors.attendanceDomain && (
+              <p className="text-rose-500 text-xs mt-1 font-mono">{errors.attendanceDomain}</p>
             )}
           </div>
 

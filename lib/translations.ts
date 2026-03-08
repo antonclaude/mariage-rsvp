@@ -79,7 +79,8 @@ export const translations = {
       phonePlaceholder: '+33 6 00 00 00 00',
       emailLabel: 'Votre adresse e-mail',
       emailPlaceholder: 'prenom@exemple.com',
-      attendanceLabel: 'Serez-vous présent(e) ?',
+      attendanceMairieLabel: 'Serez-vous présent(e) à la mairie ?',
+      attendanceDomainLabel: 'Serez-vous présent(e) au domaine ?',
       attendanceOptions: [
         'Oui, je serai là avec joie !',
         "Pas encore sûr(e), je confirme plus tard",
@@ -107,7 +108,8 @@ export const translations = {
       successText: 'Votre réponse a bien été envoyée. Nous avons tellement hâte de célébrer avec vous !',
       errorText: 'Une erreur est survenue. Veuillez réessayer.',
       requiredName: 'Veuillez entrer votre nom.',
-      requiredAttendance: 'Veuillez indiquer votre présence.',
+      requiredAttendanceMairie: 'Veuillez indiquer votre présence à la mairie.',
+      requiredAttendanceDomain: 'Veuillez indiquer votre présence au domaine.',
     },
     contact: {
       title: 'Contact',
@@ -186,7 +188,7 @@ export const translations = {
     },
     dresscode: {
       title: 'Dress Code',
-      text: "Because the world can sometimes feel a little dark, we'd love a day full of color.\nBut don't panic, the dress code is free so come as you are lol.\nOne rule only:",
+      text: "Because the world can sometimes feel a little dark, we'd love a day full of color. But don't panic, the dress code is free so come as you are lol.\nOne rule only:",
       textBold: 'NO WHITE',
       caption: 'Be inspired by the outfits',
     },
@@ -205,7 +207,8 @@ export const translations = {
       phonePlaceholder: '+1 000 000 0000',
       emailLabel: 'Your email address',
       emailPlaceholder: 'firstname@example.com',
-      attendanceLabel: 'Will you be attending?',
+      attendanceMairieLabel: 'Will you be attending the civil ceremony?',
+      attendanceDomainLabel: 'Will you be attending the reception?',
       attendanceOptions: [
         "Yes, I'll be there with joy!",
         "I'm not sure yet, I'll confirm later",
@@ -233,7 +236,8 @@ export const translations = {
       successText: "Your response has been sent. We can't wait to celebrate with you!",
       errorText: 'An error occurred. Please try again.',
       requiredName: 'Please enter your name.',
-      requiredAttendance: 'Please indicate your attendance.',
+      requiredAttendanceMairie: 'Please indicate your attendance at the ceremony.',
+      requiredAttendanceDomain: 'Please indicate your attendance at the reception.',
     },
     contact: {
       title: 'Contacts',

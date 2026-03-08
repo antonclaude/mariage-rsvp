@@ -9,7 +9,7 @@ export default function HeroSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center px-5 pt-16 pb-14 text-center">
+    <section className="min-h-screen flex flex-col items-center justify-center px-5 pt-6 pb-14 text-center">
 
       {/* Arc date + heart + big title */}
       <FadeIn delay={80}>

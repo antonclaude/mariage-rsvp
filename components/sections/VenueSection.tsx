@@ -16,7 +16,7 @@ export default function VenueSection() {
       </FadeIn>
 
       <FadeIn delay={100} className="flex justify-center">
-        <div className="polaroid w-full max-w-[400px]" style={{ transform: 'rotate(3deg)' }}>
+        <div className="polaroid w-full max-w-[400px]" style={{ transform: 'translateX(10px) rotate(3deg)' }}>
           <Image
             src="/domaine.jpg"
             alt="Domaine de Haute Bruyère"

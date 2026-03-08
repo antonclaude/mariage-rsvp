@@ -58,7 +58,7 @@ export default function DressCodeSection() {
 
       {/* Polaroid */}
       <FadeIn delay={300} className="mt-10 flex justify-center">
-        <div className="polaroid" style={{ maxWidth: 260, transform: 'rotate(-3deg)' }}>
+        <div className="polaroid" style={{ maxWidth: 260, transform: 'translateX(10px) rotate(-3deg)' }}>
           <Image
             src="/dresscode.jpeg"
             width={900}

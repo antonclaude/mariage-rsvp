@@ -6,7 +6,8 @@
 CREATE TABLE IF NOT EXISTS rsvp_responses (
   id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   full_name        TEXT        NOT NULL,
-  attendance       TEXT        NOT NULL,
+  attendance_mairie  TEXT      NOT NULL DEFAULT '',
+  attendance_domaine TEXT      NOT NULL DEFAULT '',
   dietary          TEXT[]      NOT NULL DEFAULT '{}',
   dietary_other    TEXT        NOT NULL DEFAULT '',
   staying_overnight TEXT       NOT NULL DEFAULT '',
@@ -39,7 +40,8 @@ CREATE POLICY "Allow authenticated read"
 CREATE OR REPLACE VIEW rsvp_summary AS
 SELECT
   full_name,
-  attendance,
+  attendance_mairie,
+  attendance_domaine,
   array_to_string(dietary, ', ') AS dietary_str,
   dietary_other,
   staying_overnight,
@@ -47,3 +49,5 @@ SELECT
   submitted_at::DATE AS date
 FROM rsvp_responses
 ORDER BY submitted_at DESC;
+RemSeule règle :
+PAS DE BLANC
